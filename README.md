@@ -42,7 +42,7 @@ Download January 2024 for the first schema check and replay:
 python -m backend.app.download_data --year 2024 --months 01
 ```
 
-If the official archive host responds with HTTP 403, download the January 2024 status and station-information `.7z` files from the [Bicing status catalog](https://datos.gob.es/en/catalogo/l01080193-estado-de-las-estaciones-del-nuevo-bicing-de-la-ciudad-de-barcelona1) and [station information catalog](https://datos.gob.es/en/catalogo/l01080193-informacion-de-las-estaciones-del-nuevo-bicing-de-la-ciudad-de-barcelona1), then put them in `data/raw/`. See [dataset notes](docs/DATASET.md) and [owner actions](docs/MANUAL_ACTIONS.md).
+The official archive host currently returns HTTP 403, including in the owner's browser. If access works from another trusted network, download the January 2024 status and station-information `.7z` files from the [Bicing status catalog](https://datos.gob.es/en/catalogo/l01080193-estado-de-las-estaciones-del-nuevo-bicing-de-la-ciudad-de-barcelona1) and [station information catalog](https://datos.gob.es/en/catalogo/l01080193-informacion-de-las-estaciones-del-nuevo-bicing-de-la-ciudad-de-barcelona1), then put them in `data/raw/`. See [dataset notes](docs/DATASET.md) and [owner actions](docs/MANUAL_ACTIONS.md).
 
 Validate and prepare local files:
 

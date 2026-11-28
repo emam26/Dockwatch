@@ -23,7 +23,7 @@ For the full benchmark, fetch every month:
 python -m backend.app.download_data --year 2024 --months 01 02 03 04 05 06 07 08 09 10 11 12
 ```
 
-If the catalog's file host returns HTTP 403, download the two `.7z` resources in a browser from the source pages above and place them unchanged in `data/raw/`. Do not check raw or extracted files into Git. `python -m backend.app.ingest` extracts them temporarily, checks fields and counts, deduplicates station/timestamp rows, and writes `data/processed/snapshots.parquet` and `stations.parquet`.
+The catalog's file host currently returns HTTP 403, including when the archive link is opened in a browser. If access works from another trusted network, save the `.7z` resources unchanged in `data/raw/`; otherwise transfer them to the local workspace through an approved method. Do not check raw or extracted files into Git. `python -m backend.app.ingest` extracts them temporarily, checks fields and counts, deduplicates station/timestamp rows, and writes `data/processed/snapshots.parquet` and `stations.parquet`.
 
 ## Schema and time handling
 
