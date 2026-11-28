@@ -94,7 +94,7 @@ function App() {
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null)
   const [selected, setSelected] = useState<Station | null>(null)
   const [history, setHistory] = useState<Point[]>([])
-  const [policy, setPolicy] = useState<'model' | 'rule'>('model')
+  const [policy, setPolicy] = useState<'model' | 'rule'>('rule')
   const [playing, setPlaying] = useState(false)
   const [error, setError] = useState('')
 
@@ -231,7 +231,7 @@ function App() {
               <div className="empty-section-heading"><span><i className="dot dot-empty" />Already empty</span><strong>{replay?.empty_stations.length ?? '—'}</strong></div>
               {replay?.empty_stations.length ? <div className="empty-tags">{replay.empty_stations.slice(0, 4).map((station) => <button key={station.station_id} onClick={() => setSelected(station)}>{station.name}</button>)}</div> : <p className="empty-note">Empty stations appear here and stay out of the five review slots.</p>}
             </div>
-            <div className="queue-footnote"><span className="live-dot" />{policy === 'rule' ? 'Sorted by lowest available bikes' : 'Ranked by next-hour stockout probability'}<button onClick={() => setMobilePane('map')} className="mobile-switch">View map <b>→</b></button></div>
+            <div className="queue-footnote"><span className="live-dot" />{policy === 'model' && replay?.model_ready ? 'Ranked by next-hour stockout probability' : 'Sorted by lowest available bikes'}<button onClick={() => setMobilePane('map')} className="mobile-switch">View map <b>→</b></button></div>
           </aside>
         </section>
 

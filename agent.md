@@ -24,6 +24,7 @@ Interview demo: compare a five-slot, 15-minute station stockout warning policy w
 
 - `npm run typecheck`, `npm run build`, `npm audit --omit=dev`, and Python `compileall` pass.
 - 390px mobile preview checked with no horizontal overflow.
+- The replay queue now defaults to the fewest-bikes baseline; its note describes the active ranking, avoiding a model-ranking claim before model scores exist.
 - Synthetic smoke artifacts are ignored under `data/` and `reports/`; a local temporary fixture also exists outside the repository. These are disposable and must never be committed.
 - No real data replay, model training, or benchmark evaluation has been completed.
 
